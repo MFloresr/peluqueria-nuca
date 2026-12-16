@@ -55,6 +55,8 @@ const datos = cortes.map((c) => ({ id: c.id, nombre: c.data.nombre, resumen: c.d
 </Base>
 
 <script>
+  // Toque suave al elegir una opción en móviles que lo permiten
+  document.querySelectorAll<HTMLInputElement>('.pregunta-test input').forEach((i) => i.addEventListener('change', () => navigator.vibrate?.(8)));
   type C = { id: string; nombre: string; resumen: string; largo: string; cabello: string[]; rostros: string[]; mant: number; desde: number };
   const raiz = document.getElementById('test')!;
   const cortes: C[] = JSON.parse(raiz.dataset.cortes || '[]');
@@ -82,7 +84,7 @@ const datos = cortes.map((c) => ({ id: c.id, nombre: c.data.nombre, resumen: c.d
     cont.innerHTML = `<h2 style="font-size:1.8rem;margin:0">Tus tres cortes</h2>` + top.map((c, i) => `
       <article class="corte" style="flex-direction:row;align-items:stretch">
         <div style="width:34%;min-width:120px" data-ilus="${c.id}"></div>
-        <div class="corte__cuerpo"><div class="corte__etiquetas"><span class="etiqueta etiqueta--violeta">Opción ${i + 1}</span><span class="etiqueta">Retoque cada ${c.mant} semanas</span></div>
+        <div class="corte__cuerpo"><div class="corte__etiquetas"><span class="etiqueta etiqueta--terracota">Opción ${i + 1}</span><span class="etiqueta">Retoque cada ${c.mant} semanas</span></div>
         <h3><a href="/cortes/${c.id}/">${c.nombre}</a></h3><p>${c.resumen}</p><div class="corte__pie"><span class="num">Desde ${eur(c.desde)}</span><a class="enlace" href="/cortes/${c.id}/">Ver el corte</a></div></div>
       </article>`).join('') + `<p class="letra-pequena">Orientación general basada en lo que nos cuentas. En la consulta valoramos tu cabello real, su densidad y la forma de tu cara. <a class="enlace" href="/cita/">Pide cita</a> y lo vemos contigo.</p>`;
     // Las ilustraciones se copian de la guía oculta

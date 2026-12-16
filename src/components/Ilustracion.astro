@@ -2,16 +2,16 @@
 // Ilustraciones originales de cortes: cabeza sin rostro, con el pelo en formas planas. Una por cada corte de la guía.
 interface Props { id: string; pelo?: string; piel?: string; fondo?: string; etiqueta?: string }
 const PALETA: Record<string, { pelo: string; piel: string; fondo: string }> = {
-  degradado: { pelo: '#2a2030', piel: '#a9714e', fondo: '#cdc5e6' },
-  clasico: { pelo: '#6b4a3a', piel: '#f1c9a8', fondo: '#f3d9c6' },
-  tupe: { pelo: '#2a2030', piel: '#d9a27a', fondo: '#e39b6b' },
-  undercut: { pelo: '#b9b2c8', piel: '#f1c9a8', fondo: '#d9d3ec' },
-  bob: { pelo: '#2a2030', piel: '#f1c9a8', fondo: '#e7c9dc' },
-  lob: { pelo: '#c47a4a', piel: '#d9a27a', fondo: '#f1dcc6' },
-  pixie: { pelo: '#e3c07a', piel: '#f1c9a8', fondo: '#d6e3d3' },
-  capas: { pelo: '#6b4a3a', piel: '#a9714e', fondo: '#cdc5e6' },
-  cortina: { pelo: '#8c3f33', piel: '#f1c9a8', fondo: '#f3d1c9' },
-  rizos: { pelo: '#2a2030', piel: '#7a4a32', fondo: '#e39b6b' },
+  degradado: { pelo: '#1d1a18', piel: '#a9714e', fondo: '#e2d6c4' },
+  clasico: { pelo: '#6b4a3a', piel: '#f1c9a8', fondo: '#efe5d6' },
+  tupe: { pelo: '#1d1a18', piel: '#d9a27a', fondo: '#c45330' },
+  undercut: { pelo: '#bdb6ab', piel: '#f1c9a8', fondo: '#d8cfc0' },
+  bob: { pelo: '#1d1a18', piel: '#f1c9a8', fondo: '#e8d3c5' },
+  lob: { pelo: '#c47a4a', piel: '#d9a27a', fondo: '#ecdcc4' },
+  pixie: { pelo: '#e3c07a', piel: '#f1c9a8', fondo: '#d6d4c2' },
+  capas: { pelo: '#6b4a3a', piel: '#a9714e', fondo: '#cdbfa8' },
+  cortina: { pelo: '#8c3f33', piel: '#f1c9a8', fondo: '#ecd3c8' },
+  rizos: { pelo: '#1d1a18', piel: '#7a4a32', fondo: '#bfa57e' },
 };
 const p = PALETA[Astro.props.id] ?? PALETA.clasico;
 const pelo = Astro.props.pelo ?? p.pelo;
@@ -31,7 +31,7 @@ const rizosLados = [[44, 112], [44, 134], [156, 112], [156, 134], [50, 154], [15
   {id === 'rizos' && <g fill={pelo}>{rizos.map(([x, y]) => <circle cx={x} cy={y} r="20" />)}{rizosLados.map(([x, y]) => <circle cx={x} cy={y} r="17" />)}</g>}
 
   <!-- Ropa, cuello y cara -->
-  <path d="M8 240C12 204 48 188 100 188C152 188 188 204 192 240Z" fill="#1c1526" />
+  <path d="M8 240C12 204 48 188 100 188C152 188 188 204 192 240Z" fill="#141312" />
   <rect x="84" y="148" width="32" height="46" rx="12" fill={piel} />
   <path d="M84 168C92 178 108 178 116 168L116 150L84 150Z" fill="#000" opacity="0.1" />
   <ellipse cx="60" cy="110" rx="6" ry="11" fill={piel} />
