@@ -10,10 +10,12 @@ import capas from '../assets/cortes/capas.jpg';
 import tupe from '../assets/cortes/tupe.jpg';
 import undercut from '../assets/cortes/undercut.jpg';
 import clasico from '../assets/cortes/clasico.jpg';
+import cortina from '../assets/cortes/cortina.jpg';
+import lob from '../assets/cortes/lob.jpg';
 
 interface Props { id: string; etiqueta?: string; alt?: string; sizes?: string; prioridad?: boolean }
 const { id, etiqueta, alt = '', sizes = '(min-width: 1000px) 25vw, (min-width: 600px) 45vw, 90vw', prioridad = false } = Astro.props;
-const FOTOS: Record<string, ImageMetadata> = { degradado, pixie, bob, rizos, capas, tupe, undercut, clasico };
+const FOTOS: Record<string, ImageMetadata> = { degradado, pixie, bob, rizos, capas, tupe, undercut, clasico, cortina, lob };
 const foto = FOTOS[id];
 ---
 
