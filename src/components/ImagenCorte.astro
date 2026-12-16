@@ -1,0 +1,22 @@
+---
+// Imagen de cada corte: foto cuando la hay y, si no, la ilustración original.
+import { Image } from 'astro:assets';
+import Ilustracion from './Ilustracion.astro';
+import degradado from '../assets/cortes/degradado.jpg';
+import pixie from '../assets/cortes/pixie.jpg';
+import bob from '../assets/cortes/bob.jpg';
+import rizos from '../assets/cortes/rizos.jpg';
+import capas from '../assets/cortes/capas.jpg';
+import tupe from '../assets/cortes/tupe.jpg';
+import undercut from '../assets/cortes/undercut.jpg';
+import clasico from '../assets/cortes/clasico.jpg';
+
+interface Props { id: string; etiqueta?: string; alt?: string; sizes?: string; prioridad?: boolean }
+const { id, etiqueta, alt = '', sizes = '(min-width: 1000px) 25vw, (min-width: 600px) 45vw, 90vw', prioridad = false } = Astro.props;
+const FOTOS: Record<string, ImageMetadata> = { degradado, pixie, bob, rizos, capas, tupe, undercut, clasico };
+const foto = FOTOS[id];
+---
+
+{foto
+  ? <Image src={foto} alt={alt} widths={[300, 450, 600, 900]} sizes={sizes} loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : 'auto'} decoding="async" />
+  : <Ilustracion id={id} etiqueta={etiqueta} />}

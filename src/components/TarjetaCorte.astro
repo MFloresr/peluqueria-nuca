@@ -1,5 +1,5 @@
 ---
-import Ilustracion from './Ilustracion.astro';
+import ImagenCorte from './ImagenCorte.astro';
 import { euros, duracion, semanas, NOMBRE_LARGO, NOMBRE_CABELLO, type Corte } from '../lib/util';
 
 interface Props { corte: Corte }
@@ -14,7 +14,7 @@ const d = corte.data;
   data-cabello={d.cabello.join(' ')}
   data-mant={d.mantenimiento}
 >
-  <div class="corte__ilus"><Ilustracion id={d.ilustracion} /></div>
+  <div class="corte__ilus"><ImagenCorte id={d.ilustracion} /></div>
   <div class="corte__cuerpo">
     <div class="corte__etiquetas">
       <span class="etiqueta etiqueta--cobre">{NOMBRE_LARGO[d.largo]}</span>
