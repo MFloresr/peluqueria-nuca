@@ -95,10 +95,10 @@ const jsonld = {
 
   <section class="seccion seccion--oscura peque peine" aria-labelledby="t-equipo">
     <div class="contenedor">
-      <div class="cabecera-seccion"><h2 id="t-equipo">El equipo</h2><a class="enlace" style="color:#fff" href="/equipo/">Conócelos</a></div>
+      <div class="cabecera-seccion"><h2 id="t-equipo">El equipo</h2><a class="enlace" href="/equipo/">Conócelos</a></div>
       <div class="equipo">
         {equipo.map((p) => (
-          <article class="persona" style="background:#2f2542;border-color:#3d3050;color:#ece7f5">
+          <article class="persona">
             <span class="persona__iniciales" aria-hidden="true">{iniciales(p.data.nombre)}</span>
             <h3>{p.data.nombre}</h3>
             <p class="cargo" style="color:var(--cobre)">{p.data.cargo} · {p.data.especialidad}</p>
