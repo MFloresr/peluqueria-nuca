@@ -3,8 +3,8 @@ titulo: "Cómo cuidar el color para que dure más"
 resumen: "Pequeños cambios en casa que evitan que el tinte se apague o se vuelva anaranjado."
 fecha: 2026-08-19
 categoria: "Color"
-foto: "../../assets/fotos/secador-capucha.jpg"
-fotoAlt: "Secador de pie con casco en una peluquería"
+foto: "../../assets/fotos/salon-color.jpg"
+fotoAlt: "Rincón de color con secador de casco, sillón y lavacabezas"
 minutos: 3
 ---
 

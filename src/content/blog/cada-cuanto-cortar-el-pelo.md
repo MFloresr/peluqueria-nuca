@@ -3,8 +3,8 @@ titulo: "Cada cuánto cortarte el pelo, según tu corte"
 resumen: "Un degradado pide retoque cada tres semanas y el pelo largo puede esperar tres meses. Así lo calculamos."
 fecha: 2026-10-16
 categoria: "Cortes"
-foto: "../../assets/fotos/peines.jpg"
-fotoAlt: "Tres peines de madera con mango curvo colocados en una caja"
+foto: "../../assets/fotos/salon-repisa.jpg"
+fotoAlt: "Peines de madera, cepillo y frascos sobre una repisa de madera"
 minutos: 3
 ---
 

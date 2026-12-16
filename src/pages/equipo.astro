@@ -3,10 +3,10 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { getEquipo } from '../lib/contenido';
 import { NOMBRE_CATEGORIA } from '../lib/util';
-import peines from '../assets/fotos/peines.jpg';
+import cliente from '../assets/fotos/salon-cliente.jpg';
+import FotoPersona from '../components/FotoPersona.astro';
 
 const equipo = await getEquipo();
-const iniciales = (n: string) => n.split(' ').map((p) => p[0]).join('');
 ---
 
 <Base titulo="El equipo" descripcion="Estilistas y barbero de Nuca: especialidades y cómo trabajan.">
@@ -19,7 +19,7 @@ const iniciales = (n: string) => n.split(' ').map((p) => p[0]).join('');
       <div class="equipo">
         {equipo.map((p) => (
           <article class="persona">
-            <span class="persona__iniciales" aria-hidden="true">{iniciales(p.data.nombre)}</span>
+            <FotoPersona id={p.id} nombre={p.data.nombre} cargo={p.data.cargo} />
             <h2 style="font-size:1.5rem;margin-bottom:2px">{p.data.nombre}</h2>
             <p class="cargo">{p.data.cargo} · {p.data.especialidad}</p>
             <p>{p.data.texto}</p>
@@ -42,7 +42,7 @@ const iniciales = (n: string) => n.split(' ').map((p) => p[0]).join('');
           <li>Te damos el precio antes de empezar, sobre todo en el color.</li>
         </ul>
       </div>
-      <div class="foto-recta"><Image src={peines} alt="Tres peines de madera con mango curvo colocados en una caja" widths={[500, 800]} sizes="(min-width: 900px) 40vw, 100vw" style="aspect-ratio:4/3" /></div>
+      <div class="foto-recta"><Image src={cliente} alt="Una estilista prepara el pelo de una clienta sentada frente al espejo" widths={[500, 800]} sizes="(min-width: 900px) 40vw, 100vw" style="aspect-ratio:4/5" /></div>
     </div>
   </section>
 </Base>

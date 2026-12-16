@@ -1,0 +1,18 @@
+---
+// Retrato de cada profesional del equipo; si no hay foto, se muestran las iniciales.
+import { Image } from 'astro:assets';
+import carla from '../assets/equipo/carla.jpg';
+import dani from '../assets/equipo/dani.jpg';
+import noa from '../assets/equipo/noa.jpg';
+import ibai from '../assets/equipo/ibai.jpg';
+
+interface Props { id: string; nombre: string; cargo: string }
+const { id, nombre, cargo } = Astro.props;
+const FOTOS: Record<string, ImageMetadata> = { carla, dani, noa, ibai };
+const foto = FOTOS[id];
+const iniciales = nombre.split(' ').map((p) => p[0]).join('');
+---
+
+{foto
+  ? <div class="persona__foto"><Image src={foto} alt={`Retrato de ${nombre}, ${cargo.toLowerCase()}, generado con IA`} widths={[300, 450, 600]} sizes="(min-width: 960px) 25vw, (min-width: 600px) 45vw, 90vw" loading="lazy" decoding="async" /></div>
+  : <span class="persona__iniciales" aria-hidden="true">{iniciales}</span>}
