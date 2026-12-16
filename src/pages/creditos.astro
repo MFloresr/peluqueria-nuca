@@ -1,33 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import creditos from '../lib/creditos.json';
 ---
 
-<Base titulo="Créditos de las fotos" descripcion="Autoría y licencia de las fotografías de esta web, procedentes de Wikimedia Commons.">
+<Base titulo="Créditos de las fotos" descripcion="Origen de las fotografías de esta web: imágenes generadas con inteligencia artificial.">
   <div class="contenedor cabecera-pagina">
     <h1>Créditos de las fotos</h1>
-    <p>Las fotografías proceden de Wikimedia Commons y se usan con sus licencias libres. Aquí tienes el autor de cada una.</p>
-    <p>Las fotos de los cortes (degradado, pixie, bob, rizos, capas, tupé, undercut y clásico) son imágenes generadas con inteligencia artificial: las personas que aparecen no existen.</p>
+    <p>Todas las fotografías de esta web son imágenes generadas con inteligencia artificial.</p>
   </div>
   <section class="seccion" style="padding-top:24px">
     <div class="contenedor">
-      <div class="tabla-envoltorio">
-        <table>
-          <caption class="solo-lectores">Autoría y licencia de cada fotografía</caption>
-          <thead><tr><th scope="col">Dónde se usa</th><th scope="col">Foto</th><th scope="col">Autor</th><th scope="col">Licencia</th></tr></thead>
-          <tbody>
-            {creditos.map((c) => (
-              <tr>
-                <td>{c.uso}</td>
-                <td><a class="enlace" href={c.pagina} rel="noopener">{c.titulo}</a></td>
-                <td>{c.autor}</td>
-                <td>{c.licencia_url ? <a class="enlace" href={c.licencia_url} rel="noopener">{c.licencia}</a> : c.licencia}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="letra-pequena" style="margin-top:16px">Las fotos con licencia CC BY-SA se muestran sin modificar su contenido; solo se han redimensionado y comprimido para la web.</p>
+      <ul class="lista">
+        <li><strong>Cortes de pelo:</strong> las fotos de degradado, pixie, bob, rizos, capas, tupé, undercut y clásico son imágenes de ejemplo. Las personas que aparecen no existen.</li>
+        <li><strong>Equipo:</strong> los retratos de Carla, Dani, Noa e Ibai son imágenes de ejemplo, igual que sus nombres y perfiles.</li>
+        <li><strong>Salón:</strong> el interior, la fachada, las herramientas y los rincones son imágenes de ejemplo, no un local real.</li>
+      </ul>
+      <p class="letra-pequena" style="margin-top:16px">Esta web es una demostración. El cliente sustituye estas imágenes por fotos reales de su salón y de su equipo.</p>
     </div>
   </section>
 </Base>

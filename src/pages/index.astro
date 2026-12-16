@@ -7,8 +7,9 @@ import AbiertoAhora from '../components/AbiertoAhora.astro';
 import { getCortes, getEntradas, getEquipo, getOpiniones, getServicios } from '../lib/contenido';
 import { sitio } from '../lib/sitio';
 import { euros, duracion, NOMBRE_CATEGORIA } from '../lib/util';
-import barberia from '../assets/fotos/barberia-palma.jpg';
-import herramientas from '../assets/fotos/herramientas-cinturon.jpg';
+import interior from '../assets/fotos/salon-interior.jpg';
+import herramientas from '../assets/fotos/salon-herramientas.jpg';
+import FotoPersona from '../components/FotoPersona.astro';
 
 const cortes = await getCortes();
 const servicios = await getServicios();
@@ -16,7 +17,6 @@ const entradas = (await getEntradas()).slice(0, 3);
 const equipo = await getEquipo();
 const opiniones = await getOpiniones();
 const populares = servicios.filter((s) => ['corte-mujer', 'degradado', 'color-raiz', 'corte-barba'].includes(s.id));
-const iniciales = (n: string) => n.split(' ').map((p) => p[0]).join('');
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
@@ -72,7 +72,7 @@ const jsonld = {
         </ol>
         <a class="btn" href="/cita/">Empezar</a>
       </div>
-      <div class="foto-recta"><Image src={barberia} alt="Interior de una barbería clásica con sillón rojo, espejos y lámparas" widths={[500, 800, 1100]} sizes="(min-width: 900px) 40vw, 100vw" /></div>
+      <div class="foto-recta"><Image src={interior} alt="Interior del salón con dos puestos de corte, espejos redondos y pared de ladrillo claro" widths={[500, 800, 1100]} sizes="(min-width: 900px) 40vw, 100vw" /></div>
     </div>
   </section>
 
@@ -99,7 +99,7 @@ const jsonld = {
       <div class="equipo">
         {equipo.map((p) => (
           <article class="persona">
-            <span class="persona__iniciales" aria-hidden="true">{iniciales(p.data.nombre)}</span>
+            <FotoPersona id={p.id} nombre={p.data.nombre} cargo={p.data.cargo} />
             <h3>{p.data.nombre}</h3>
             <p class="cargo" style="color:var(--cobre)">{p.data.cargo} · {p.data.especialidad}</p>
           </article>
@@ -116,7 +116,7 @@ const jsonld = {
         <p style="max-width:34ch">Un bono regalo para cualquier servicio. Se envía por correo o se recoge impreso en el salón.</p>
         <a class="btn btn--claro" href="/bono-regalo/">Ver el bono</a>
       </div>
-      <div class="foto-recta"><Image src={herramientas} alt="Funda de cuero con tijeras y peines de peluquero" widths={[500, 800]} sizes="(min-width: 900px) 40vw, 100vw" style="aspect-ratio:4/3" /></div>
+      <div class="foto-recta"><Image src={herramientas} alt="Tijeras, peine, navaja y funda de cuero sobre una mesa de madera" widths={[500, 800]} sizes="(min-width: 900px) 40vw, 100vw" style="aspect-ratio:4/3" /></div>
     </div>
   </section>
 

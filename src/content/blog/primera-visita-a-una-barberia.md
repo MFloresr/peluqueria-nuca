@@ -3,8 +3,8 @@ titulo: "Tu primera vez en una barbería: qué esperar"
 resumen: "Cómo es una visita con degradado y barba, qué preguntar y cómo mantenerlo en casa."
 fecha: 2026-07-08
 categoria: "Barbería"
-foto: "../../assets/fotos/barberia-palma.jpg"
-fotoAlt: "Interior de una barbería clásica con sillón rojo, espejos y lámparas"
+foto: "../../assets/fotos/salon-interior.jpg"
+fotoAlt: "Interior del salón con dos puestos de corte y espejos redondos"
 minutos: 3
 ---
 

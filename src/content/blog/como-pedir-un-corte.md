@@ -3,8 +3,8 @@ titulo: "Cómo pedir un corte para salir con el que querías"
 resumen: "Palabras que ayudan, qué llevar y qué decirle a quien te corta para que os entendáis a la primera."
 fecha: 2026-09-24
 categoria: "Cortes"
-foto: "../../assets/fotos/herramientas-cinturon.jpg"
-fotoAlt: "Funda de cuero con tijeras y peines de peluquero"
+foto: "../../assets/fotos/salon-herramientas.jpg"
+fotoAlt: "Tijeras, peine, navaja y funda de cuero sobre una mesa de madera"
 minutos: 4
 ---
 
