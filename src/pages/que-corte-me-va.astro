@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ilustracion from '../components/Ilustracion.astro';
+import ImagenCorte from '../components/ImagenCorte.astro';
 import { getCortes } from '../lib/contenido';
 import { CABELLOS, LARGOS, ROSTROS } from '../content.config';
 import { NOMBRE_CABELLO, NOMBRE_LARGO, NOMBRE_ROSTRO, euros, semanas } from '../lib/util';
@@ -88,12 +88,12 @@ const datos = cortes.map((c) => ({ id: c.id, nombre: c.data.nombre, resumen: c.d
         <h3><a href="/cortes/${c.id}/">${c.nombre}</a></h3><p>${c.resumen}</p><div class="corte__pie"><span class="num">Desde ${eur(c.desde)}</span><a class="enlace" href="/cortes/${c.id}/">Ver el corte</a></div></div>
       </article>`).join('') + `<p class="letra-pequena">Orientación general basada en lo que nos cuentas. En la consulta valoramos tu cabello real, su densidad y la forma de tu cara. <a class="enlace" href="/cita/">Pide cita</a> y lo vemos contigo.</p>`;
     // Las ilustraciones se copian de la guía oculta
-    cont.querySelectorAll<HTMLElement>('[data-ilus]').forEach((el) => { const s = document.querySelector(`#plantillas [data-id="${el.dataset.ilus}"] svg`); if (s) el.appendChild(s.cloneNode(true)); });
+    cont.querySelectorAll<HTMLElement>('[data-ilus]').forEach((el) => { const s = document.querySelector(`#plantillas [data-id="${el.dataset.ilus}"] :is(svg, img)`); if (s) el.appendChild(s.cloneNode(true)); });
     cont.focus(); cont.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   void MANTENIMIENTO_BAJO;
 </script>
 
 <div id="plantillas" hidden>
-  {cortes.map((c) => <div data-id={c.id}><Ilustracion id={c.data.ilustracion} /></div>)}
+  {cortes.map((c) => <div data-id={c.id}><ImagenCorte id={c.data.ilustracion} sizes="280px" /></div>)}
 </div>

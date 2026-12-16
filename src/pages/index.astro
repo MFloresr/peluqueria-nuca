@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Ilustracion from '../components/Ilustracion.astro';
+import ImagenCorte from '../components/ImagenCorte.astro';
 import TarjetaCorte from '../components/TarjetaCorte.astro';
 import AbiertoAhora from '../components/AbiertoAhora.astro';
 import { getCortes, getEntradas, getEquipo, getOpiniones, getServicios } from '../lib/contenido';
@@ -46,9 +46,9 @@ const jsonld = {
         <div class="tonos hero__tonos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="hero__cortes">
-        <a href="/cortes/degradado/" aria-label="Ver el corte degradado"><Ilustracion id="degradado" /></a>
-        <a href="/cortes/bob/" aria-label="Ver el corte bob"><Ilustracion id="bob" /></a>
-        <a href="/cortes/rizos/" aria-label="Ver el corte para rizos"><Ilustracion id="rizos" /></a>
+        <a href="/cortes/degradado/" aria-label="Ver el corte degradado"><ImagenCorte id="degradado" sizes="(min-width: 940px) 18vw, 30vw" prioridad /></a>
+        <a href="/cortes/bob/" aria-label="Ver el corte bob"><ImagenCorte id="bob" sizes="(min-width: 940px) 18vw, 30vw" prioridad /></a>
+        <a href="/cortes/rizos/" aria-label="Ver el corte para rizos"><ImagenCorte id="rizos" sizes="(min-width: 940px) 18vw, 30vw" prioridad /></a>
       </div>
     </div>
   </section>

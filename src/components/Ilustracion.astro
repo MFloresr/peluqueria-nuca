@@ -22,7 +22,7 @@ const rizos = Array.from({ length: 13 }, (_, i) => { const a = (Math.PI * (i / 1
 const rizosLados = [[44, 112], [44, 134], [156, 112], [156, 134], [50, 154], [150, 154]];
 ---
 
-<svg viewBox="0 0 200 240" role={etiqueta ? 'img' : undefined} aria-label={etiqueta || undefined} aria-hidden={etiqueta ? undefined : 'true'} focusable="false" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" role={etiqueta ? 'img' : undefined} aria-label={etiqueta || undefined} aria-hidden={etiqueta ? undefined : 'true'} focusable="false" xmlns="http://www.w3.org/2000/svg">
   <rect width="200" height="240" fill={fondo} />
   <!-- Pelo de detrás (largo) -->
   {id === 'bob' && <path d="M48 108C42 52 76 30 100 30C126 30 158 52 152 108L152 150C152 160 144 164 138 158L140 116C130 82 70 82 60 116L62 158C56 164 48 160 48 150Z" fill={pelo} />}
