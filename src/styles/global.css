@@ -429,3 +429,8 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 .persona__foto { margin: -8px -8px 16px; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--ceniza); }
 .persona__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .persona:hover .persona__foto img { transform: scale(1.03); }
+
+/* Logotipo en imagen */
+.logo img { display: block; height: 54px; width: auto; }
+.logo i { display: none; }
+@media (max-width: 600px) { .logo img { height: 46px; } }
