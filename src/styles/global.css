@@ -450,9 +450,6 @@ select, input[type='text'], input[type='email'], input[type='tel'], input[type='
 .tema { width: 48px; height: 48px; display: grid; place-items: center; background: transparent; color: var(--tinta); border: 1.5px solid var(--tinta); border-radius: 999px; cursor: pointer; transition: background-color 0.2s, color 0.2s, transform 0.15s; }
 .tema:hover { background: var(--tinta); color: var(--sobre-tinta); }
 .tema:active { transform: scale(0.95); }
-.tema__ico { display: none; }
-html[data-pref='auto'] .tema__ico--auto, html[data-pref='claro'] .tema__ico--claro, html[data-pref='oscuro'] .tema__ico--oscuro { display: block; }
-html:not([data-pref]) .tema__ico--auto { display: block; }
 .logo .logo--claro { display: none; }
 .pie .logo img { display: block; }
 

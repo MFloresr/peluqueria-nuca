@@ -42,4 +42,4 @@ En la demo los huecos ocupados son simulados (función `ocupado` en `src/pages/c
 
 ## Privacidad
 
-No pide datos de salud, no pone cookies, no guarda nada en el navegador y no contacta con dominios externos. Los textos legales son plantillas que debe revisar el asesor del cliente.
+No pide datos de salud, no pone cookies, solo guarda en el navegador el modo claro/oscuro si el visitante lo elige con el botón (clave `tema`) y no contacta con dominios externos. Los textos legales son plantillas que debe revisar el asesor del cliente.
