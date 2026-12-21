@@ -32,6 +32,15 @@ const datos = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Nuca" />
+    <script is:inline>
+      // Guarda el aviso de instalación del navegador: llega muy pronto y solo una vez.
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__instalacion = e; window.dispatchEvent(new Event('instalacion-cambio')); });
+      window.addEventListener('appinstalled', function () { window.__instalacion = null; window.dispatchEvent(new Event('instalacion-cambio')); });
+    </script>
     <meta name="theme-color" content="#faf8f5" />
     <script is:inline>
       // Tema de color antes de pintar: lo guardado o, si no hay nada, oscuro de 20:00 a 08:00.
